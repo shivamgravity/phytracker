@@ -1,0 +1,31 @@
+# Private files
+.private/
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Vite cache
+.vite/
+
+# Temp scaffolding scripts (generated during initial setup)
+create_files*.sh
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Editor / OS
+.DS_Store
+Thumbs.db
+.vscode/settings.json
+.idea/
+
+# Test coverage
+coverage/
+
+# Scratch scripts
+scratch/

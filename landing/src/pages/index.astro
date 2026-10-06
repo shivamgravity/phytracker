@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="PhyTracker | Local AI Time Tracking">
+	
+  <!-- Hero Section -->
+  <section class="max-w-5xl mx-auto px-6 pt-24 pb-16 md:pt-32 md:pb-24 text-center">
+    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-sm font-medium mb-8 border border-emerald-200 dark:border-emerald-500/20">
+      <span class="relative flex h-2 w-2">
+        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-500 dark:bg-emerald-400 opacity-75"></span>
+        <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-600 dark:bg-emerald-500"></span>
+      </span>
+      100% Local Inference • No API Keys Required
+    </div>
+    
+    <h1 class="text-5xl md:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6 leading-tight">
+      Track your time. <br/>
+      <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-500 to-purple-600 dark:from-cyan-400 dark:to-purple-500">Let AI organize it.</span>
+    </h1>
+    
+    <p class="text-lg md:text-xl text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+      The privacy-first productivity tracker that uses local Machine Learning to understand what you're working on—without ever sending your data to the cloud.
+    </p>
+    
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="/app" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white shadow-lg shadow-cyan-500/25 font-bold text-lg transition-colors flex items-center justify-center gap-2">
+        Launch Web App 
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+      <a href="/download" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-medium text-lg transition-colors border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 flex items-center justify-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+        Download Desktop
+      </a>
+    </div>
+    
+    <p class="mt-6 text-sm text-slate-500">Free forever. Open Core. Available on Windows, Mac, Linux, & Android.</p>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how-it-works" class="py-20 border-t border-slate-200 dark:border-slate-800/50 bg-slate-100 dark:bg-slate-900/20">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">How it works</h2>
+        <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto">Stop managing rigid categories. Just type what you're doing, and our local K-Nearest Neighbors AI will figure out where it belongs.</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm">
+          <div class="w-12 h-12 bg-indigo-100 dark:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 rounded-xl flex items-center justify-center mb-6 border border-indigo-200 dark:border-indigo-500/30 font-bold text-xl">1</div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Write</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm">You just type <span class="text-cyan-600 dark:text-cyan-300 font-medium">"Debugging the temperature API"</span> and click Start. That's it.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm relative">
+          <div class="hidden md:block absolute top-1/2 -left-6 w-4 border-t-2 border-dashed border-slate-300 dark:border-slate-700"></div>
+          <div class="w-12 h-12 bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 rounded-xl flex items-center justify-center mb-6 border border-emerald-200 dark:border-emerald-500/30 font-bold text-xl">2</div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Work</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm">Do your job in peace. The timer runs quietly in the background or in your system tray.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm relative">
+          <div class="hidden md:block absolute top-1/2 -left-6 w-4 border-t-2 border-dashed border-slate-300 dark:border-slate-700"></div>
+          <div class="w-12 h-12 bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 rounded-xl flex items-center justify-center mb-6 border border-purple-200 dark:border-purple-500/30 font-bold text-xl">3</div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Magic</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm">When you stop, the local AI instantly groups it with your <span class="text-slate-900 dark:text-white font-medium">"Backend Refactor"</span> project based on semantic meaning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features" class="py-20">
+    <div class="max-w-5xl mx-auto px-6">
+      <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-12 text-center">Built for power users</h2>
+      
+      <div class="grid md:grid-cols-2 gap-6">
+        <div class="p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-10 h-10 bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 rounded-lg flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Absolute Privacy</h3>
+          <p class="text-slate-600 dark:text-slate-400">Your work data stays on your hard drive in IndexedDB. No analytics, no cloud databases, no telemetry. Ever.</p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-10 h-10 bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 rounded-lg flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.29 7 12 12 20.71 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Local ML Inference</h3>
+          <p class="text-slate-600 dark:text-slate-400">Powered by WebAssembly and Transformers.js. The entire AI pipeline runs locally on your CPU/GPU.</p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-10 h-10 bg-rose-100 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 rounded-lg flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Night Owl Mode</h3>
+          <p class="text-slate-600 dark:text-slate-400">Dashboards roll over at 4:00 AM, not midnight. Late night coding sessions finally stay grouped together in "Today".</p>
+        </div>
+
+        <div class="p-8 rounded-3xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 shadow-sm">
+          <div class="w-10 h-10 bg-teal-100 dark:bg-teal-500/20 text-teal-600 dark:text-teal-400 rounded-lg flex items-center justify-center mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Cross-Platform Native</h3>
+          <p class="text-slate-600 dark:text-slate-400">Lightning-fast native desktop applications for Windows, Mac, and Linux built on Tauri 2.0. Plus Android support.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="py-20 border-t border-slate-200 dark:border-slate-800/50">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">Open Core Pricing</h2>
+        <p class="text-slate-600 dark:text-slate-400 max-w-xl mx-auto">We believe your data is yours. The core app is forever free.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Free Tier -->
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl shadow-md">
+          <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Open Source</h3>
+          <div class="flex items-baseline gap-1 mb-6">
+            <span class="text-4xl font-extrabold text-slate-900 dark:text-white">$0</span>
+            <span class="text-slate-500">/forever</span>
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 mb-8 h-12">Everything you need to track and categorize your work locally.</p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Unlimited tracking & projects
+            </li>
+            <li class="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Local AI categorization (KNN)
+            </li>
+            <li class="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+              <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              100% Local data (IndexedDB)
+            </li>
+          </ul>
+          <a href="/app" class="block w-full py-3 px-4 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-center font-bold rounded-xl transition-colors border border-slate-200 dark:border-transparent">Start Tracking Free</a>
+        </div>
+
+        <!-- Pro Tier -->
+        <div class="bg-gradient-to-b from-slate-50 to-white dark:from-slate-800 dark:to-slate-900 border border-cyan-200 dark:border-purple-500/30 p-8 rounded-3xl relative shadow-md">
+          <div class="absolute top-0 right-8 -translate-y-1/2 bg-gradient-to-r from-cyan-500 to-purple-500 text-white font-bold px-3 py-1 rounded-full text-xs shadow-md shadow-purple-500/25">COMING SOON</div>
+          <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">PhyTracker Pro</h3>
+          <div class="flex items-baseline gap-1 mb-6">
+            <span class="text-4xl font-extrabold text-slate-900 dark:text-white">$5</span>
+            <span class="text-slate-500">/month</span>
+          </div>
+          <p class="text-slate-600 dark:text-slate-400 mb-8 h-12">For power users who need their data everywhere.</p>
+          <ul class="space-y-4 mb-8">
+            <li class="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+              <svg class="w-5 h-5 text-cyan-500 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Everything in Open Source
+            </li>
+            <li class="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+              <svg class="w-5 h-5 text-cyan-500 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              E2E Encrypted Cloud Sync
+            </li>
+            <li class="flex items-start gap-3 text-slate-700 dark:text-slate-300">
+              <svg class="w-5 h-5 text-cyan-500 shrink-0 mt-0.5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Sync across Desktop & Mobile
+            </li>
+          </ul>
+          <button disabled class="block w-full py-3 px-4 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 cursor-not-allowed text-center font-bold rounded-xl border border-slate-200 dark:border-slate-700">In Development</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</Layout>

@@ -1,0 +1,159 @@
+name: 'Release'
+
+on:
+  push:
+    tags:
+      - 'v*' # Trigger the workflow when a tag starting with 'v' is pushed
+  workflow_dispatch: # Allow manual triggering from the GitHub UI
+
+jobs:
+  publish-tauri:
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: 'macos-latest'
+            args: '--target aarch64-apple-darwin'
+          - platform: 'macos-latest'
+            args: '--target x86_64-apple-darwin'
+          - platform: 'ubuntu-22.04'
+            args: ''
+          - platform: 'windows-latest'
+            args: ''
+
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install Rust stable
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.platform == 'macos-latest' && 'aarch64-apple-darwin,x86_64-apple-darwin' || '' }}
+
+      - name: Install Linux Dependencies
+        if: matrix.platform == 'ubuntu-22.04'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+
+      - name: Install frontend dependencies
+        run: npm install
+
+      - name: Build and backup Tauri app to private GitHub Release
+        uses: tauri-apps/tauri-action@v0
+        id: tauri
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
+        with:
+          tagName: v__VERSION__ # The action automatically replaces \_\_VERSION\_\_ with the app version.
+          releaseName: 'PhyTracker v__VERSION__'
+          releaseBody: 'Internal private release backup.'
+          releaseDraft: true
+          prerelease: false
+          args: ${{ matrix.args }}
+
+      - name: Upload installers to Cloudflare R2
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          for file in $(echo '${{ steps.tauri.outputs.artifactPaths }}' | jq -r '.[]'); do
+            if [ -f "$file" ]; then
+              echo "Uploading $file to R2..."
+              filename=$(basename "$file")
+              
+              if [[ "$filename" == *".exe" ]]; then
+                aws s3 cp "$file" s3://phytracker-downloads/phytracker-latest-windows.exe --endpoint-url https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+              elif [[ "$filename" == *".dmg" ]]; then
+                if [[ "$filename" == *"aarch64"* ]]; then
+                  aws s3 cp "$file" s3://phytracker-downloads/phytracker-latest-mac-m1.dmg --endpoint-url https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+                else
+                  aws s3 cp "$file" s3://phytracker-downloads/phytracker-latest-mac-intel.dmg --endpoint-url https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+                fi
+              elif [[ "$filename" == *".AppImage" ]]; then
+                aws s3 cp "$file" s3://phytracker-downloads/phytracker-latest-linux.AppImage --endpoint-url https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+              fi
+            fi
+          done
+          
+          echo "Searching for updater bundles and signatures..."
+          # Use shopt -s globstar to safely loop over files without relying on find pipefail
+          shopt -s globstar
+          for file in src-tauri/target/**/*; do
+            if [ -f "$file" ]; then
+              filename=$(basename "$file")
+              if [[ "$filename" == *".zip" ]] || [[ "$filename" == *".tar.gz" ]] || [[ "$filename" == *".sig" ]]; then
+                echo "Uploading updater file $filename to R2..."
+                aws s3 cp "$file" s3://phytracker-downloads/updater/$filename --endpoint-url https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+              fi
+            fi
+          done
+
+
+  generate-updater:
+    needs: publish-tauri
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate update.json and upload to R2
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          VERSION=$(jq -r .version package.json)
+          
+          # Fetch the signatures from R2
+          aws s3 sync s3://phytracker-downloads/updater/ ./updater-files/ --endpoint-url https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com
+          
+          # Initialize update.json
+          cat <<EOF > update.json
+          {
+            "version": "$VERSION",
+            "notes": "Update v$VERSION",
+            "pub_date": "$(date -u +'%Y-%m-%dT%H:%M:%SZ')",
+            "platforms": {
+              "darwin-aarch64": {
+                "signature": "$(cat ./updater-files/*aarch64*.app.tar.gz.sig 2>/dev/null || cat ./updater-files/*aarch64*.zip.sig 2>/dev/null || echo '')",
+                "url": "https://pub-9eb3ed7672c149cea46216b1576086ed.r2.dev/updater/$(basename $(ls ./updater-files/*aarch64*.app.tar.gz 2>/dev/null || ls ./updater-files/*aarch64*.zip 2>/dev/null | head -n 1) 2>/dev/null || echo '')"
+              },
+              "darwin-x86_64": {
+                "signature": "$(cat ./updater-files/*x64*.app.tar.gz.sig 2>/dev/null || cat ./updater-files/*x64*.zip.sig 2>/dev/null || echo '')",
+                "url": "https://pub-9eb3ed7672c149cea46216b1576086ed.r2.dev/updater/$(basename $(ls ./updater-files/*x64*.app.tar.gz 2>/dev/null || ls ./updater-files/*x64*.zip 2>/dev/null | head -n 1) 2>/dev/null || echo '')"
+              },
+              "windows-x86_64": {
+                "signature": "$(cat ./updater-files/*x64*.zip.sig 2>/dev/null || echo '')",
+                "url": "https://pub-9eb3ed7672c149cea46216b1576086ed.r2.dev/updater/$(basename $(ls ./updater-files/*x64*.zip 2>/dev/null | head -n 1) 2>/dev/null || echo '')"
+              },
+              "linux-x86_64": {
+                "signature": "$(cat ./updater-files/*amd64*.AppImage.tar.gz.sig 2>/dev/null || echo '')",
+                "url": "https://pub-9eb3ed7672c149cea46216b1576086ed.r2.dev/updater/$(basename $(ls ./updater-files/*amd64*.AppImage.tar.gz 2>/dev/null | head -n 1) 2>/dev/null || echo '')"
+              }
+            }
+          }
+          EOF
+          
+          # Clean up empty platforms
+          jq 'del(.platforms[] | select(.signature == "" or .url == "https://pub-9eb3ed7672c149cea46216b1576086ed.r2.dev/updater/"))' update.json > update.clean.json
+          
+          echo "Generated update.json:"
+          cat update.clean.json
+          
+          # Upload update.json to R2
+          aws s3 cp update.clean.json s3://phytracker-downloads/update.json --endpoint-url https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com

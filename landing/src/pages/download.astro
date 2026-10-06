@@ -1,0 +1,102 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Replace with your actual Cloudflare R2 public URL
+// For example: "https://pub-yourbucketid.r2.dev"
+const R2_BASE_URL = "https://your-r2-public-url.com";
+---
+
+<Layout title="Download PhyTracker | All Platforms">
+  <section class="max-w-4xl mx-auto px-6 pt-24 pb-20 text-center">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6">
+      Get PhyTracker
+    </h1>
+    <p class="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto mb-16">
+      Download the lightning-fast native desktop and mobile applications. Fully offline-capable with local machine learning built right in.
+    </p>
+
+    <!-- App Stores Grid -->
+    <div class="grid md:grid-cols-2 gap-6 mb-16">
+      <!-- Windows -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl flex flex-col items-center text-center shadow-sm">
+        <div class="w-16 h-16 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-2xl flex items-center justify-center mb-6 border border-blue-200 dark:border-blue-500/20">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6v6H4z"/><path d="M14 4h6v6h-6z"/><path d="M4 14h6v6H4z"/><path d="M14 14h6v6h-6z"/></svg>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Windows</h2>
+        <p class="text-slate-600 dark:text-slate-400 mb-8 h-12">The recommended way for Windows 10 & 11 users.</p>
+        <div class="w-full py-4 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-semibold rounded-xl flex items-center justify-center gap-2 shadow-sm border border-slate-200 dark:border-slate-700 cursor-not-allowed">
+          Coming Soon
+        </div>
+      </div>
+
+      <!-- Android -->
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl flex flex-col items-center text-center shadow-sm">
+        <div class="w-16 h-16 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 rounded-2xl flex items-center justify-center mb-6 border border-emerald-200 dark:border-emerald-500/20">
+          <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12h.01"/><path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><path d="M22 13a18.15 18.15 0 0 1-20 0"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white mb-2">Android</h2>
+        <p class="text-slate-600 dark:text-slate-400 mb-8 h-12">Take your AI tracker with you on the go.</p>
+        <div class="w-full py-4 bg-slate-100 dark:bg-slate-800 text-slate-400 dark:text-slate-500 font-semibold rounded-xl flex items-center justify-center gap-2 shadow-sm border border-slate-200 dark:border-slate-700 cursor-not-allowed">
+          In Development
+        </div>
+      </div>
+    </div>
+
+    <!-- Direct Downloads -->
+    <div class="pt-16 border-t border-slate-200 dark:border-slate-800/50">
+      <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-8">Direct Open-Source Downloads</h3>
+      
+      <div class="grid md:grid-cols-2 gap-6 max-w-3xl mx-auto">
+        <!-- Windows Direct -->
+        <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm flex flex-col">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4">Windows</h4>
+          <a href={`${R2_BASE_URL}/phytracker-latest-windows.exe`} class="block w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold rounded-lg transition-colors border border-slate-200 dark:border-slate-700 mb-4">
+            Download .exe
+          </a>
+          <p class="text-xs text-slate-500 text-left leading-relaxed mt-auto">
+            <strong>Note:</strong> Windows SmartScreen may show a warning for direct downloads. Click "More info" and "Run anyway".
+          </p>
+        </div>
+
+        <!-- Mac -->
+        <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm flex flex-col">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4">Apple macOS</h4>
+          <div class="grid grid-cols-2 gap-2 mb-4">
+            <a href={`${R2_BASE_URL}/phytracker-latest-mac-m1.dmg`} class="block w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-semibold rounded-lg transition-colors border border-slate-200 dark:border-slate-700 flex items-center justify-center text-center">
+              Apple Silicon (M1/M2)
+            </a>
+            <a href={`${R2_BASE_URL}/phytracker-latest-mac-intel.dmg`} class="block w-full py-2 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white text-sm font-semibold rounded-lg transition-colors border border-slate-200 dark:border-slate-700 flex items-center justify-center text-center">
+              Intel Mac
+            </a>
+          </div>
+          <p class="text-xs text-slate-500 text-left leading-relaxed mt-auto">
+            <strong>Security Note:</strong> Since we bypass Apple's $99/yr fee, to open the app: Right-Click the icon and select "Open", or go to System Settings > Privacy & Security and click "Open Anyway".
+          </p>
+        </div>
+
+        <!-- Linux -->
+        <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm flex flex-col">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4">Linux</h4>
+          <a href={`${R2_BASE_URL}/phytracker-latest-linux.AppImage`} class="block w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold rounded-lg transition-colors border border-slate-200 dark:border-slate-700 mb-4">
+            Download .AppImage
+          </a>
+          <p class="text-xs text-slate-500 text-left leading-relaxed mt-auto">
+            <strong>Note:</strong> Download the .AppImage, right click it to select "Properties", go to the Permissions tab, and check "Allow executing file as program".
+          </p>
+        </div>
+
+        <!-- Android Direct -->
+        <div class="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm flex flex-col">
+          <h4 class="font-bold text-slate-900 dark:text-white mb-4">Android</h4>
+          <a href={`${R2_BASE_URL}/phytracker-latest-android.apk`} class="block w-full py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-900 dark:text-white font-semibold rounded-lg transition-colors border border-slate-200 dark:border-slate-700 mb-4">
+            Download .apk
+          </a>
+          <p class="text-xs text-slate-500 text-left leading-relaxed mt-auto">
+            <strong>Note:</strong> You will need to allow "Install from unknown sources" in your Android settings to install this APK directly.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</Layout>
