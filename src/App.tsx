@@ -80,6 +80,16 @@ export default function App({ plugins = [] }: AppProps) {
     }
   };
 
+  useEffect(() => {
+    if (typeof window !== 'undefined' && (window as any).AndroidStatusBarBridge) {
+      try {
+        (window as any).AndroidStatusBarBridge.setStatusBarDarkIcons(!isDark);
+      } catch (e) {
+        // ignore on other platforms
+      }
+    }
+  }, [isDark]);
+
   const { projects, allProjects, activeProjects, sessions, reload } = useDashboard(viewDate);
 
   const handleSessionUpdate = useCallback(() => {
@@ -185,10 +195,13 @@ export default function App({ plugins = [] }: AppProps) {
 
 
             {/* Navigation Tabs (Top of Center Pane) */}
-            <div className="shrink-0 bg-slate-50 dark:bg-slate-950/95 backdrop-blur-md pt-4 pb-2 px-4 flex justify-center z-10 relative">
+            <div 
+              className="shrink-0 bg-gradient-to-b from-slate-200/90 via-slate-100/75 to-slate-50/60 dark:from-slate-950/95 dark:via-slate-950/80 dark:to-slate-950/60 backdrop-blur-md pb-3 px-4 flex justify-center z-10 relative shadow-sm"
+              style={{ paddingTop: 'calc(var(--safe-area-top, 0px) + 0.75rem)' }}
+            >
               
               {!showSettingsTab && (
-                <div className="md:hidden absolute left-4 bottom-2.5">
+                <div className="md:hidden absolute left-4 bottom-3">
                    <button onClick={() => setMobileMenuOpen(true)} className="p-2 rounded-full bg-white dark:bg-slate-800 shadow-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">
                       <Menu size={18} />
                    </button>
@@ -196,7 +209,7 @@ export default function App({ plugins = [] }: AppProps) {
               )}
 
               {!showSettingsTab && !rightSidebarOpen && (
-                <div className="absolute right-4 bottom-2.5 hidden lg:flex animate-in fade-in duration-200">
+                <div className="absolute right-4 bottom-3 hidden lg:flex animate-in fade-in duration-200">
                   <Tooltip content="Open Sidebar" position="left" delay={200}>
                     <button onClick={() => setRightSidebarOpen(true)} className="p-2 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors rounded-lg bg-slate-200/50 dark:bg-slate-800/50 hover:bg-slate-200 dark:hover:bg-slate-800">
                       <PanelRightOpen size={20} />
@@ -206,7 +219,7 @@ export default function App({ plugins = [] }: AppProps) {
               )}
               
               {!showSettingsTab && (
-                <div className="absolute right-4 bottom-2.5 md:hidden">
+                <div className="absolute right-4 bottom-3 md:hidden">
                    <button onClick={() => setMobileCalendarOpen(true)} className="p-2 rounded-full bg-white dark:bg-slate-800 shadow-sm text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 border border-slate-200 dark:border-slate-700 transition-colors">
                       <Calendar size={18} />
                    </button>
@@ -306,7 +319,10 @@ export default function App({ plugins = [] }: AppProps) {
 
             {/* Floating Bottom Input (The ChatGPT Box) */}
             {!viewDate && (
-              <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-50 via-slate-50 to-transparent dark:from-slate-950 dark:via-slate-950 pt-10 pb-6 px-4 pointer-events-none">
+              <div 
+                className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-slate-50 via-slate-50 to-transparent dark:from-slate-950 dark:via-slate-950 pt-10 px-4 pointer-events-none"
+                style={{ paddingBottom: 'calc(var(--safe-area-bottom, 0px) + 1.5rem)' }}
+              >
                 <div className="max-w-3xl mx-auto pointer-events-auto">
                   {activeSession ? (
                     <ActiveSession session={activeSession} onStop={stopSession} />
@@ -382,8 +398,14 @@ export default function App({ plugins = [] }: AppProps) {
           {/* Mobile Left Sidebar Drawer */}
           {mobileMenuOpen && (
             <div className="fixed inset-0 z-50 md:hidden flex">
-              <div className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onClick={() => setMobileMenuOpen(false)} />
-              <div className="relative w-[280px] max-w-[85vw] h-full shadow-2xl animate-in slide-in-from-left duration-200">
+              <div 
+                className="fixed inset-0 bg-slate-900/25 dark:bg-black/50 backdrop-blur-[2px] transition-opacity" 
+                onClick={() => setMobileMenuOpen(false)} 
+              />
+              <div 
+                className="relative w-[280px] max-w-[85vw] h-full bg-slate-100 dark:bg-slate-900 shadow-2xl animate-in slide-in-from-left duration-200 flex flex-col"
+                style={{ paddingTop: 'var(--safe-area-top, 0px)', paddingBottom: 'var(--safe-area-bottom, 0px)' }}
+              >
                 <ProjectSidebar 
                    projects={allProjects}
                    onChanged={reload}
@@ -403,8 +425,14 @@ export default function App({ plugins = [] }: AppProps) {
           {/* Mobile Right Sidebar Drawer */}
           {mobileCalendarOpen && (
             <div className="fixed inset-0 z-50 lg:hidden flex justify-end">
-              <div className="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" onClick={() => setMobileCalendarOpen(false)} />
-              <div className="relative w-[320px] max-w-[85vw] h-full bg-slate-50 dark:bg-slate-900 shadow-2xl animate-in slide-in-from-right duration-200 flex flex-col">
+              <div 
+                className="fixed inset-0 bg-slate-900/25 dark:bg-black/50 backdrop-blur-[2px] transition-opacity" 
+                onClick={() => setMobileCalendarOpen(false)} 
+              />
+              <div 
+                className="relative w-[320px] max-w-[85vw] h-full bg-slate-50 dark:bg-slate-900 shadow-2xl animate-in slide-in-from-right duration-200 flex flex-col"
+                style={{ paddingTop: 'var(--safe-area-top, 0px)', paddingBottom: 'var(--safe-area-bottom, 0px)' }}
+              >
                 <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between shrink-0">
                   <span className="text-xs font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">Calendar & Stats</span>
                   <button onClick={() => setMobileCalendarOpen(false)} className="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-md hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
