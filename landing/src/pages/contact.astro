@@ -1,0 +1,60 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Contact & Support | PhyTracker">
+  <section class="max-w-3xl mx-auto px-6 pt-20 pb-24">
+    <header class="mb-12 border-b border-slate-200 dark:border-slate-800 pb-8">
+      <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+        Contact &amp; Support
+      </h1>
+      <p class="text-lg text-slate-600 dark:text-slate-400">
+        Need help with PhyTracker, want to report a bug, or have a licensing question? Reach out through any of the channels below.
+      </p>
+    </header>
+
+    <div class="grid gap-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Support &amp; General Inquiries</h2>
+        <p class="text-slate-600 dark:text-slate-400 mb-4">
+          For app store support, data deletion requests, licensing questions, or general feedback, email us directly:
+        </p>
+        <a
+          href="mailto:shivamgravity@gmail.com"
+          class="inline-flex items-center gap-2 font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
+        >
+          shivamgravity@gmail.com
+        </a>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Bug Reports &amp; Feature Requests</h2>
+        <p class="text-slate-600 dark:text-slate-400 mb-4">
+          For open-core bugs, feature ideas, or build issues, please open an issue on GitHub so the community can track it:
+        </p>
+        <a
+          href="https://github.com/shivamgravity/phytracker/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
+        >
+          github.com/shivamgravity/phytracker/issues
+        </a>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl shadow-sm">
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Security Vulnerabilities</h2>
+        <p class="text-slate-600 dark:text-slate-400">
+          Please do not disclose security vulnerabilities in public GitHub issues. Report them privately to{' '}
+          <a
+            href="mailto:shivamgravity@gmail.com?subject=PhyTracker%20Security%20Report"
+            class="font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
+          >
+            shivamgravity@gmail.com
+          </a>{' '}
+          with steps to reproduce and potential impact.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
