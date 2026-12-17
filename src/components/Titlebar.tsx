@@ -3,7 +3,8 @@ import { Tooltip } from './Tooltip';
 
 export function Titlebar() {
   const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
-  if (!isTauri) return null;
+  const isMobile = typeof navigator !== 'undefined' && /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+  if (!isTauri || isMobile) return null;
 
   const handleMinimize = async () => {
     try {

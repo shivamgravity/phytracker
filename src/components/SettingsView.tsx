@@ -32,7 +32,10 @@ export function SettingsView({ activeTab, onTabChange, onClose, onOpenHelp, onOp
   if (isMobile && activeTab === 'menu') {
     return (
       <div className="flex-1 flex flex-col bg-slate-50 dark:bg-slate-950 h-full overflow-hidden absolute inset-0 z-50">
-        <div className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center shrink-0 bg-white dark:bg-slate-900">
+        <div 
+          className="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center shrink-0 bg-white dark:bg-slate-900"
+          style={{ paddingTop: 'calc(var(--safe-area-top, 0px) + 1rem)' }}
+        >
           <button onClick={onClose} className="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-medium">
             <ArrowLeft size={20} />
             Return to App
@@ -78,7 +81,10 @@ export function SettingsView({ activeTab, onTabChange, onClose, onOpenHelp, onOp
 
   // Mobile content view (or Desktop content view if rendered directly in main)
   return (
-    <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 bg-slate-50 dark:bg-slate-950 relative z-10 w-full h-full absolute inset-0">
+    <div 
+      className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 bg-slate-50 dark:bg-slate-950 relative z-10 w-full h-full absolute inset-0"
+      style={{ paddingTop: isMobile ? 'calc(var(--safe-area-top, 0px) + 1.5rem)' : undefined }}
+    >
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center mb-8 gap-4">
           {isMobile && (

@@ -5,6 +5,10 @@
 
 @layer base {
   :root {
+    /* --- Safe Area Insets (Mobile) --- */
+    --safe-area-top: max(env(safe-area-inset-top, 0px), var(--android-safe-top, 0px));
+    --safe-area-bottom: max(env(safe-area-inset-bottom, 0px), var(--android-safe-bottom, 0px));
+
     /* --- App Surfaces --- */
     --surface-app: 210 40% 98%;
     --surface-panel: 0 0% 100%;

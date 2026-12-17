@@ -1,0 +1,36 @@
+---
+import PhyTrackerIcon from './PhyTrackerIcon.astro';
+
+interface Props {
+  class?: string;
+  showTagline?: boolean;
+  idPrefix?: string;
+  'aria-label'?: string;
+  'aria-hidden'?: boolean | 'true' | 'false';
+}
+
+const {
+  class: className = 'text-[#0B132B] dark:text-white',
+  showTagline = true,
+  idPrefix = 'phytracker-logo',
+  'aria-label': ariaLabel = 'PhyTracker',
+  'aria-hidden': ariaHidden,
+} = Astro.props;
+---
+
+<div
+  class={`inline-flex items-center gap-3 select-none ${className}`}
+  role={ariaHidden ? undefined : 'img'}
+  aria-label={ariaHidden ? undefined : ariaLabel}
+  aria-hidden={ariaHidden}
+>
+  <PhyTrackerIcon class="w-9 h-9 shrink-0" idPrefix={idPrefix} aria-hidden="true" />
+  <div class="flex flex-col leading-tight">
+    <span class="font-bold text-lg tracking-tight text-current">PhyTracker</span>
+    {showTagline && (
+      <span class="text-xs font-medium text-current opacity-70">
+        Your work, automatically organized.
+      </span>
+    )}
+  </div>
+</div>
