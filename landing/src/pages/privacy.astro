@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Privacy Policy | PhyTracker">
+  <article class="max-w-3xl mx-auto px-6 pt-20 pb-24">
+    <header class="mb-12 border-b border-slate-200 dark:border-slate-800 pb-8">
+      <h1 class="text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-3">
+        Privacy Policy
+      </h1>
+      <p class="text-sm text-slate-500 dark:text-slate-400">
+        Effective Date: December 17, 2026
+      </p>
+    </header>
+
+    <div class="space-y-8 text-slate-700 dark:text-slate-300 leading-relaxed">
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">1. Overview</h2>
+        <p>
+          PhyTracker is built with a local-first architecture. Your work sessions, tasks, project
+          categories, and local AI embeddings are stored directly on your device in local browser or
+          application storage (IndexedDB and localStorage) rather than on our servers. We do not sell
+          your personal data, serve third-party ads, or embed third-party analytics SDKs.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">2. Data Stored on Your Device</h2>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <strong>Activity &amp; Project Data:</strong> Time entries, descriptions, project names,
+            feedback/classification training pairs, and app preferences stay locally on your device.
+          </li>
+          <li>
+            <strong>Local Machine Learning:</strong> Semantic classification runs locally on your device
+            using WebAssembly/Transformers.js without sending your activity descriptions to external AI APIs.
+          </li>
+          <li>
+            <strong>Website Theme Preference:</strong> The PhyTracker website uses browser
+            <code>localStorage</code> solely to remember your light/dark theme selection.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">3. Limited Network Requests</h2>
+        <p class="mb-3">
+          Even though PhyTracker operates offline-first, the application may make network requests in
+          the following limited cases:
+        </p>
+        <ul class="list-disc pl-6 space-y-2">
+          <li>
+            <strong>On-Device AI Model Download:</strong> On initial setup, the app downloads the
+            open-source embedding model files from public model hosting (Hugging Face CDN) so they can
+            be cached locally for offline inference.
+          </li>
+          <li>
+            <strong>App Update Checks (Desktop):</strong> Desktop builds periodically check our static
+            release manifest on Cloudflare R2 to notify you when a newer version is available.
+          </li>
+          <li>
+            <strong>Voluntary Feedback &amp; Support Messages:</strong> If you choose to submit
+            feedback or contact us through an in-app form, the message and any contact details you
+            voluntarily include are transmitted to our feedback handler so we can review and respond.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">4. App Store Distribution</h2>
+        <p>
+          When you download PhyTracker via the Microsoft Store, Google Play Store, or direct
+          installers, those platforms may collect standard download, crash, or diagnostic telemetry in
+          accordance with Microsoft’s or Google’s own privacy policies and your device settings.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">5. Optional Future Pro Services</h2>
+        <p>
+          If optional cloud sync or account-based features are introduced in the future, they will be
+          strictly opt-in and accompanied by an updated privacy notice explaining what data is synced
+          and how it is encrypted and stored.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">6. Data Retention &amp; Deletion</h2>
+        <p>
+          Because your tracking data is stored locally on your device, you have full control over it
+          at all times. You can delete entries within the app, clear application storage, or
+          uninstall PhyTracker to remove local data. If you sent a feedback or support email and would
+          like it deleted, contact us using the address below.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">7. Children’s Privacy</h2>
+        <p>
+          PhyTracker is not directed to children under 13 (or the minimum age required in your
+          jurisdiction), and we do not knowingly collect personal information from children.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-slate-900 dark:text-white mb-3">8. Contact</h2>
+        <p>
+          If you have questions about this Privacy Policy or data deletion requests, contact us at{' '}
+          <a
+            href="mailto:shivamgravity@gmail.com"
+            class="text-cyan-600 dark:text-cyan-400 hover:underline font-medium"
+          >
+            shivamgravity@gmail.com
+          </a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</Layout>
