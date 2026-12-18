@@ -7,6 +7,8 @@ import { useUserProfile } from '../hooks/useUserProfile';
 import { useState } from 'react';
 import { ProjectSettingsModal } from './ProjectSettingsModal';
 import { NewProjectModal } from './NewProjectModal';
+import { isTauriRuntime } from '../utils/platform';
+import { startWindowDrag } from './Titlebar';
 
 interface Props {
   projects: Project[];
@@ -23,7 +25,7 @@ interface Props {
 }
 
 export function ProjectSidebar({ projects, activeSettingsTab, onOpenSettings, onCloseSettings, onOpenHelp, onOpenFeedback, onOpenSupport, isDark, toggleTheme, onCollapse, onChanged }: Props) {
-  const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+  const isTauri = isTauriRuntime();
   const { profile } = useUserProfile();
   
   const [showNewProject, setShowNewProject] = useState(false);
@@ -59,7 +61,7 @@ export function ProjectSidebar({ projects, activeSettingsTab, onOpenSettings, on
         <div className="p-4 border-b border-slate-200 dark:border-slate-800 shrink-0 flex flex-col gap-4">
           <div className="flex items-center gap-3">
             <img src="/favicon.svg" alt="PhyTracker" className="w-8 h-8 rounded-lg" />
-            <div className="flex-1">
+            <div data-tauri-drag-region onPointerDown={startWindowDrag} className="flex-1 cursor-default">
               <h1 className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">Settings</h1>
             </div>
             {onCollapse && (
@@ -127,7 +129,7 @@ export function ProjectSidebar({ projects, activeSettingsTab, onOpenSettings, on
       {/* Brand Header */}
       <div className="p-4 flex items-center gap-3 shrink-0">
         <img src="/favicon.svg" alt="PhyTracker" className="w-8 h-8 rounded-lg" />
-        <div className="flex-1">
+        <div data-tauri-drag-region onPointerDown={startWindowDrag} className="flex-1 cursor-default">
           <h1 className="text-base font-bold text-slate-900 dark:text-white tracking-tight leading-none">PhyTracker</h1>
           <p className="text-[9px] text-indigo-600 dark:text-indigo-400 mt-1 font-semibold uppercase tracking-[0.15em]">Private & Local</p>
         </div>

@@ -5,14 +5,15 @@ import { TimeSelect } from '../TimeSelect';
 import { check } from '@tauri-apps/plugin-updater';
 import { relaunch } from '@tauri-apps/plugin-process';
 import { getVersion } from '@tauri-apps/api/app';
+import { isMobilePlatform, isTauriRuntime } from '../../utils/platform';
 
 export function PreferencesTab() {
   const [rolloverHour, setRolloverHour] = useState(4);
   const [updateStatus, setUpdateStatus] = useState<string | null>(null);
   const [appVersion, setAppVersion] = useState<string>('');
   
-  const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
-  const isMobile = typeof navigator !== 'undefined' && /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isTauri = isTauriRuntime();
+  const isMobile = isMobilePlatform();
   const isStoreBuild = import.meta.env.VITE_STORE_BUILD === 'true';
   const showDesktopUpdater = isTauri && !isMobile && !isStoreBuild;
 

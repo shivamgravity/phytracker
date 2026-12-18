@@ -6,6 +6,7 @@ import { FeedbackRepo } from '../data/feedbackRepository';
 import { X, Trash2, Clock, Hash, Tag, Plus, Edit2, Check } from 'lucide-react';
 import { formatTime, formatDurationHuman } from '../utils/time';
 import { useDialog } from './DialogProvider';
+import { isDesktopTauri, isMobilePlatform } from '../utils/platform';
 
 interface Props {
   session: WorkSession | null;
@@ -159,7 +160,8 @@ export function SessionDetailsPanel({ session, projects, onClose, onChanged }: P
   };
 
   const displaySession = session; // Safe to use for rendering during closing animation
-  const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+  const isDesktopApp = isDesktopTauri();
+  const isMobileApp = isMobilePlatform();
 
   return (
     <>
@@ -171,12 +173,15 @@ export function SessionDetailsPanel({ session, projects, onClose, onChanged }: P
       
       {/* Side panel */}
       <div 
-        className={`fixed ${isTauri ? 'top-8 h-[calc(100%-2rem)]' : 'top-0 h-full'} right-0 w-full max-w-md bg-surface-panel border-l border-border-panel shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${isClosing || !session ? 'translate-x-full' : 'translate-x-0'}`}
+        className={`fixed ${isDesktopApp ? 'top-12 h-[calc(100%-3rem)]' : 'top-0 h-full'} right-0 w-full max-w-md bg-surface-panel border-l border-border-panel shadow-2xl z-50 transform transition-transform duration-300 ease-in-out flex flex-col ${isClosing || !session ? 'translate-x-full' : 'translate-x-0'}`}
       >
         {displaySession && (
           <>
             {/* Header */}
-            <div className="flex items-center justify-between p-4 border-b border-border-panel">
+            <div
+              className="flex items-center justify-between p-4 border-b border-border-panel"
+              style={isMobileApp ? { paddingTop: 'calc(var(--safe-area-top, 0px) + 1rem)' } : undefined}
+            >
               <h2 className="text-lg font-semibold text-content-main">Session Details</h2>
               <button 
                 onClick={handleClose}
