@@ -1,4 +1,4 @@
-package com.phytracker.desktop
+package com.shivamgravity.phytracker
 
 import android.os.Bundle
 import android.view.View
