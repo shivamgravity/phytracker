@@ -12,13 +12,16 @@ export function PreferencesTab() {
   const [appVersion, setAppVersion] = useState<string>('');
   
   const isTauri = typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window;
+  const isMobile = typeof navigator !== 'undefined' && /android|iphone|ipad|ipod/i.test(navigator.userAgent);
+  const isStoreBuild = import.meta.env.VITE_STORE_BUILD === 'true';
+  const showDesktopUpdater = isTauri && !isMobile && !isStoreBuild;
 
   useEffect(() => {
     setRolloverHour(getRolloverHour());
-    if (isTauri) {
+    if (showDesktopUpdater) {
       getVersion().then(setAppVersion).catch(console.error);
     }
-  }, [isTauri]);
+  }, [showDesktopUpdater]);
 
   const handleSave = () => {
     const existing = localStorage.getItem('app-settings');
@@ -34,7 +37,7 @@ export function PreferencesTab() {
   };
 
   const checkForUpdates = async () => {
-    if (!isTauri) return;
+    if (!showDesktopUpdater) return;
     try {
       setUpdateStatus("Checking...");
       const update = await check();
@@ -84,7 +87,7 @@ export function PreferencesTab() {
         />
       </div>
 
-      {isTauri && (
+      {showDesktopUpdater && (
         <div className="pt-5 border-t border-border-panel/50">
           <div className="flex items-center justify-between mb-2">
             <h3 className="text-sm font-medium text-content-main">App Updates</h3>
