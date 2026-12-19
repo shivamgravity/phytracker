@@ -79,9 +79,12 @@ export function SettingsView({ activeTab, onTabChange, onClose, onOpenHelp, onOp
     );
   }
 
-  // Mobile content view or Desktop content view rendered below WorkspaceHeader
+  // Mobile content view or Desktop content view rendered under floating WorkspaceHeader
   return (
-    <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 bg-slate-50 dark:bg-slate-950 w-full h-full">
+    <div
+      className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 md:pt-16 bg-slate-50 dark:bg-slate-950 w-full h-full"
+      style={isMobile ? { paddingTop: 'calc(var(--safe-area-top, 0px) + 4.5rem)' } : undefined}
+    >
       <div className="max-w-3xl mx-auto">
         <div className="flex items-center mb-8 gap-4">
           {isMobile && (

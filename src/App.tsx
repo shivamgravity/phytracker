@@ -5,8 +5,9 @@ import { WorkSummary } from './components/WorkSummary';
 import { Timeline } from './components/Timeline';
 import { Statistics } from './components/Statistics';
 import { HowItWorksModal } from './components/HowItWorksModal';
-import { WorkspaceHeader } from './components/WorkspaceHeader';
-import { isTauriRuntime } from './utils/platform';
+import { WorkspaceHeader, WorkspaceTopRightControls } from './components/WorkspaceHeader';
+import { startWindowDrag } from './components/Titlebar';
+import { isDesktopTauri, isTauriRuntime } from './utils/platform';
 import { RecentSessionToast } from './components/RecentSessionToast';
 import { SessionDetailsPanel } from './components/SessionDetailsPanel';
 import { CalendarSidebar } from './components/CalendarSidebar';
@@ -110,6 +111,9 @@ export default function App({ plugins = [] }: AppProps) {
   const { activeSession, startSession, stopSession, createManualSession } = useSession(handleSessionUpdate);
 
   const headerDateString = viewDate ? viewDate.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }) : null;
+  const showWebBanner = !showSettingsTab && !dismissedWarning && !isTauriRuntime();
+  const hasTopBanner = showWebBanner || Boolean(!showSettingsTab && viewDate);
+  const desktopTauri = isDesktopTauri();
 
   return (
     <ExtensionProvider plugins={plugins}>
@@ -150,39 +154,30 @@ export default function App({ plugins = [] }: AppProps) {
           />
         )}
 
-        {/* Right Workspace Column (Unified Header + Center Pane + Right Sidebar) */}
+        {/* Right Workspace Column (Full-height Center Pane + Right Sidebar with Floating Controls) */}
         <div className="flex-1 flex flex-col min-w-0 h-full overflow-hidden relative">
-          <WorkspaceHeader
-            tab={tab}
-            onTabChange={setTab}
-            viewDate={viewDate}
-            onResetDate={() => setViewDate(null)}
+          <WorkspaceTopRightControls
             isMobile={isMobile}
             showSettingsTab={showSettingsTab}
-            onCloseSettings={() => setShowSettingsTab(null)}
             rightSidebarOpen={rightSidebarOpen}
             onToggleRightSidebar={() => setRightSidebarOpen(prev => !prev)}
-            onOpenMobileMenu={() => setMobileMenuOpen(true)}
             onOpenMobileCalendar={() => setMobileCalendarOpen(true)}
           />
-
-          {/* Web Mode Warning Banner */}
-          {!showSettingsTab && !dismissedWarning && !isTauriRuntime() && (
-            <div className="bg-amber-100 dark:bg-amber-900/30 border-b border-amber-300 dark:border-amber-500/20 text-amber-700 dark:text-amber-200/80 text-[11px] sm:text-xs py-2 px-4 flex items-center justify-center relative shrink-0">
-              <span className="font-medium text-center pr-6">Running in web mode. Data will be lost if cookies are cleared. Download the App for secure storage.</span>
-              <button 
-                onClick={() => setDismissedWarning(true)}
-                className="absolute right-4 p-1 hover:bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400/80 hover:text-amber-700 dark:text-amber-300 rounded-md transition-colors"
-              >
-                <X size={14} />
-              </button>
-            </div>
-          )}
 
           {/* Workspace Body Row */}
           <div className="flex-1 flex overflow-hidden relative">
             {/* Center Pane (The "Chat" / Workspace) */}
             <main className="flex-1 flex flex-col min-w-0 bg-slate-50 dark:bg-slate-950 relative h-full">
+              <WorkspaceHeader
+                tab={tab}
+                onTabChange={setTab}
+                viewDate={viewDate}
+                isMobile={isMobile}
+                showSettingsTab={showSettingsTab}
+                onCloseSettings={() => setShowSettingsTab(null)}
+                onOpenMobileMenu={() => setMobileMenuOpen(true)}
+              />
+
               {showSettingsTab ? (
                 <SettingsView 
                    activeTab={showSettingsTab}
@@ -197,33 +192,59 @@ export default function App({ plugins = [] }: AppProps) {
                 />
               ) : (
                 <>
-                  {/* Historical Date Banner */}
-                  {viewDate && (
-                     <div className="shrink-0 bg-indigo-50 dark:bg-indigo-900/20 border-b border-indigo-200 dark:border-indigo-500/30 px-4 py-2.5 flex items-center justify-between shadow-inner z-0 relative">
-                       <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 flex-1 min-w-0">
-                          <div className="flex items-center gap-1.5">
-                            <Calendar className="text-indigo-600 dark:text-indigo-400" size={16} />
-                            <span className="text-[13px] font-bold text-indigo-800 dark:text-indigo-300">Viewing {headerDateString}</span>
-                          </div>
-                          <span className="text-xs text-indigo-600 dark:text-indigo-400 hidden sm:inline mx-1 opacity-60">•</span>
-                          <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400/90 truncate max-w-[200px] sm:max-w-none">
-                            You can log missed work manually
-                          </span>
-                       </div>
-                       <button 
-                         onClick={() => setViewDate(null)}
-                         className="shrink-0 ml-3 text-[11px] font-bold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-full shadow-sm transition-colors"
-                       >
-                         Back to Today
-                       </button>
-                     </div>
+                  {/* Top Banners (pushed below the floating overlay when visible) */}
+                  {hasTopBanner && (
+                    <div
+                      className="shrink-0 z-10 relative"
+                      style={
+                        isMobile
+                          ? { paddingTop: 'calc(var(--safe-area-top, 0px) + 3.75rem)' }
+                          : { paddingTop: '3.25rem' }
+                      }
+                    >
+                      {showWebBanner && (
+                        <div className="bg-amber-100 dark:bg-amber-900/30 border-b border-amber-300 dark:border-amber-500/20 text-amber-700 dark:text-amber-200/80 text-[11px] sm:text-xs py-2 px-4 flex items-center justify-center relative shrink-0">
+                          <span className="font-medium text-center pr-6">Running in web mode. Data will be lost if cookies are cleared. Download the App for secure storage.</span>
+                          <button 
+                            onClick={() => setDismissedWarning(true)}
+                            className="absolute right-4 p-1 hover:bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400/80 hover:text-amber-700 dark:text-amber-300 rounded-md transition-colors"
+                          >
+                            <X size={14} />
+                          </button>
+                        </div>
+                      )}
+
+                      {viewDate && (
+                         <div className="shrink-0 bg-indigo-50 dark:bg-indigo-900/20 border-b border-indigo-200 dark:border-indigo-500/30 px-4 py-2.5 flex items-center justify-between shadow-inner z-0 relative">
+                           <div className="flex flex-col sm:flex-row sm:items-center gap-0.5 sm:gap-2 flex-1 min-w-0">
+                              <div className="flex items-center gap-1.5">
+                                <Calendar className="text-indigo-600 dark:text-indigo-400" size={16} />
+                                <span className="text-[13px] font-bold text-indigo-800 dark:text-indigo-300">Viewing {headerDateString}</span>
+                              </div>
+                              <span className="text-xs text-indigo-600 dark:text-indigo-400 hidden sm:inline mx-1 opacity-60">•</span>
+                              <span className="text-xs font-medium text-indigo-600 dark:text-indigo-400/90 truncate max-w-[200px] sm:max-w-none">
+                                You can log missed work manually
+                              </span>
+                           </div>
+                           <button 
+                             onClick={() => setViewDate(null)}
+                             className="shrink-0 ml-3 text-[11px] font-bold uppercase tracking-wider bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-full shadow-sm transition-colors"
+                           >
+                             Back to Today
+                           </button>
+                         </div>
+                      )}
+                    </div>
                   )}
             
             {/* Scrollable Feed */}
             <div className={`flex-1 flex flex-col ${tab === 'both' ? 'lg:overflow-hidden overflow-y-auto' : 'overflow-y-auto'} custom-scrollbar`}>
               {tab === 'both' ? (
                 <div className="flex-1 flex flex-col lg:flex-row max-w-7xl mx-auto w-full lg:overflow-hidden">
-                  <div className="flex-1 min-w-0 lg:overflow-y-auto custom-scrollbar p-4 sm:p-6 lg:[direction:rtl]">
+                  <div
+                    className={`flex-1 min-w-0 lg:overflow-y-auto custom-scrollbar p-4 sm:p-6 ${hasTopBanner ? '' : 'pt-16'} lg:[direction:rtl]`}
+                    style={!hasTopBanner && isMobile ? { paddingTop: 'calc(var(--safe-area-top, 0px) + 4.5rem)' } : undefined}
+                  >
                     <div className="lg:[direction:ltr]">
                       <WorkSummary 
                         projects={projects}  
@@ -235,7 +256,7 @@ export default function App({ plugins = [] }: AppProps) {
                       <div className="h-[250px] shrink-0 w-full" />
                     </div>
                   </div>
-                  <div className="flex-1 min-w-0 lg:overflow-y-auto custom-scrollbar p-4 sm:p-6 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800">
+                  <div className={`flex-1 min-w-0 lg:overflow-y-auto custom-scrollbar p-4 sm:p-6 ${hasTopBanner ? '' : 'lg:pt-16'} border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-slate-800`}>
                     <Timeline 
                       sessions={sessions} 
                       projects={allProjects} 
@@ -247,7 +268,10 @@ export default function App({ plugins = [] }: AppProps) {
                   </div>
                 </div>
               ) : (
-                <div className="p-4 sm:p-6 w-full shrink-0">
+                <div
+                  className={`p-4 sm:p-6 ${hasTopBanner ? '' : 'pt-16'} w-full shrink-0`}
+                  style={!hasTopBanner && isMobile ? { paddingTop: 'calc(var(--safe-area-top, 0px) + 4.5rem)' } : undefined}
+                >
                   <div className="max-w-3xl mx-auto w-full flex flex-col">
                     {tab === 'today' && (
                       <WorkSummary 
@@ -306,10 +330,20 @@ export default function App({ plugins = [] }: AppProps) {
 
             {/* Right Sidebar (Context/Calendar) */}
             {!showSettingsTab && rightSidebarOpen && (
-            <aside className="hidden lg:flex flex-col w-[300px] shrink-0 border-l border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/20 h-full overflow-y-auto custom-scrollbar animate-in slide-in-from-right duration-200">
-              <div className="p-4 flex flex-col gap-6">
-                <CalendarSidebar selectedDate={viewDate} onSelectDate={setViewDate} />
-                <Statistics projects={projects} sessions={sessions} activeSession={activeSession} date={viewDate} />
+            <aside className="hidden lg:flex flex-col w-[300px] shrink-0 border-l border-slate-200 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/20 h-full relative animate-in slide-in-from-right duration-200">
+              <div className="absolute top-0 inset-x-0 h-14 z-20 bg-gradient-to-b from-slate-50 via-slate-50/85 to-transparent dark:from-slate-950 dark:via-slate-950/85 pointer-events-none" />
+              {desktopTauri && (
+                <div
+                  data-tauri-drag-region
+                  onPointerDown={startWindowDrag}
+                  className="absolute top-0 inset-x-0 h-11 z-20 cursor-default"
+                />
+              )}
+              <div className="flex-1 overflow-y-auto custom-scrollbar">
+                <div className="p-4 pt-14 flex flex-col gap-6">
+                  <CalendarSidebar selectedDate={viewDate} onSelectDate={setViewDate} />
+                  <Statistics projects={projects} sessions={sessions} activeSession={activeSession} date={viewDate} />
+                </div>
               </div>
             </aside>
             )}

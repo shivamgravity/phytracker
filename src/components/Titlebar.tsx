@@ -59,32 +59,32 @@ export function WindowControls() {
   };
 
   return (
-    <div className="flex items-center h-full shrink-0 border-l border-slate-200/80 dark:border-slate-800/80 ml-1 pl-1">
+    <div className="flex items-center gap-0.5 shrink-0 ml-1">
       <Tooltip content="Minimize" position="bottom" delay={300}>
         <button
           onClick={handleMinimize}
           aria-label="Minimize"
-          className="w-10 h-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-center"
+          className="w-8 h-8 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/80 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-center"
         >
-          <Minus size={15} />
+          <Minus size={14} />
         </button>
       </Tooltip>
       <Tooltip content="Maximize" position="bottom" delay={300}>
         <button
           onClick={handleMaximize}
           aria-label="Maximize"
-          className="w-10 h-full text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/70 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-center"
+          className="w-8 h-8 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/80 dark:hover:bg-slate-800/80 transition-colors flex items-center justify-center"
         >
-          <Square size={12} />
+          <Square size={11} />
         </button>
       </Tooltip>
       <Tooltip content="Close" position="bottom" delay={300}>
         <button
           onClick={handleClose}
           aria-label="Close"
-          className="w-10 h-full text-slate-500 dark:text-slate-400 hover:text-white hover:bg-red-500 transition-colors flex items-center justify-center"
+          className="w-8 h-8 rounded-lg text-slate-500 dark:text-slate-400 hover:text-white hover:bg-red-500 transition-colors flex items-center justify-center"
         >
-          <CloseIcon size={15} />
+          <CloseIcon size={14} />
         </button>
       </Tooltip>
     </div>
